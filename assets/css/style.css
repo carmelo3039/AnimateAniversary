@@ -1,0 +1,326 @@
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #1a0033 0%, #4a0072 50%, #1a0033 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    position: relative;
+  }
+
+  /* Estrelas de fundo */
+  .stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  /* Container principal */
+  .container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* Título principal */
+  .titulo-principal {
+    text-align: center;
+    margin-top: 30px;
+    animation: zoomIn 2s ease-out;
+  }
+  @keyframes zoomIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .feliz-aniversario {
+    font-size: 4.5em;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff006e, #ff4081, #ff006e, #e91e63);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientMove 3s ease infinite;
+    text-shadow: 0 0 30px rgba(255, 0, 110, 0.5);
+    letter-spacing: 3px;
+  }
+  @keyframes gradientMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Nome Idalina - Dourado */
+  .nome-idalina {
+    font-size: 7em;
+    font-weight: bold;
+    background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700, #FFC107, #FFB300);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientMove 3s ease infinite, floatName 4s ease-in-out infinite;
+    text-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+    margin: 20px 0;
+    letter-spacing: 8px;
+    filter: drop-shadow(0 0 20px gold);
+  }
+  @keyframes floatName {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* Idade 66 anos */
+  .idade {
+    font-size: 5em;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 
+      0 0 10px #ff006e,
+      0 0 20px #ff006e,
+      0 0 30px #ff006e,
+      0 0 40px #ff4081;
+    animation: pulseAge 2s ease-in-out infinite;
+    margin: 20px 0;
+  }
+  @keyframes pulseAge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  /* Bolo de aniversário */
+  .bolo-container {
+    margin: 30px 0;
+    animation: floatCake 3s ease-in-out infinite;
+  }
+  @keyframes floatCake {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .bolo {
+    font-size: 8em;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+  }
+
+  /* Mensagem */
+  .mensagem {
+    font-size: 1.8em;
+    text-align: center;
+    margin: 30px 0;
+    color: #fff;
+    line-height: 1.6;
+    max-width: 800px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    animation: fadeInUp 2s ease-out;
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Seções familiares */
+  .secao {
+    margin: 40px 0;
+    text-align: center;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .titulo-secao {
+    font-size: 2.8em;
+    background: linear-gradient(45deg, #00f5ff, #ff00ff, #ffff00);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientMove 3s ease infinite;
+    margin-bottom: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  .marido-destaque {
+    font-size: 3.5em;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff1744, #ff4081, #e91e63);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(255, 23, 68, 0.6);
+    animation: heartBeat 1.5s ease-in-out infinite;
+    margin: 15px 0;
+    letter-spacing: 4px;
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+  }
+
+  /* ============ CARROSSEL INFINITO ============ */
+  .carrossel-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+    position: relative;
+    padding: 40px 0;
+    margin: 20px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  }
+
+  .carrossel-track {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    animation: scrollInfinite 20s linear infinite;
+  }
+
+  .carrossel-wrapper:hover .carrossel-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes scrollInfinite {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 20px)); }
+  }
+
+  .filho-card {
+    flex-shrink: 0;
+    padding: 30px 60px;
+    border-radius: 25px;
+    font-size: 2.2em;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    min-width: 280px;
+    text-align: center;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .filho-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 70%
+    );
+    animation: shine 3s linear infinite;
+  }
+
+  @keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%); }
+    100% { transform: translateX(100%) translateY(100%); }
+  }
+
+  .filho-card:hover {
+    transform: scale(1.1) translateY(-10px);
+    box-shadow: 0 20px 50px rgba(255, 215, 0, 0.5);
+  }
+
+  .filho-1 { background: linear-gradient(135deg, #ff006e, #ff4081, #c2185b); }
+  .filho-2 { background: linear-gradient(135deg, #ff9100, #ffc107, #ff6f00); }
+  .filho-3 { background: linear-gradient(135deg, #00e676, #00bcd4, #00897b); }
+  .filho-4 { background: linear-gradient(135deg, #2979ff, #651fff, #4527a0); }
+  .filho-5 { background: linear-gradient(135deg, #d500f9, #ff006e, #9c27b0); }
+
+  /* Confetes */
+  .confete {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    z-index: 5;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Balões */
+  .baloes {
+    position: fixed;
+    bottom: -100px;
+    z-index: 4;
+    animation: subir 10s linear infinite;
+    font-size: 3em;
+  }
+  @keyframes subir {
+    0% { transform: translateY(0) translateX(0); opacity: 1; }
+    100% { transform: translateY(-110vh) translateX(50px); opacity: 0; }
+  }
+
+  /* Botão de música */
+  .btn-musica {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    color: #4a0072;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+    transition: transform 0.3s;
+  }
+  .btn-musica:hover {
+    transform: scale(1.1);
+  }
+
+  .coracao {
+    display: inline-block;
+    animation: heartBeat 1.5s ease-in-out infinite;
+    color: #ff1744;
+  }
+
+  .icone-filho {
+    font-size: 0.7em;
+    margin-right: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .feliz-aniversario { font-size: 2.5em; }
+    .nome-idalina { font-size: 3.5em; letter-spacing: 4px; }
+    .idade { font-size: 3em; }
+    .bolo { font-size: 5em; }
+    .mensagem { font-size: 1.2em; }
+    .titulo-secao { font-size: 2em; }
+    .marido-destaque { font-size: 2.2em; }
+    .filho-card { font-size: 1.5em; padding: 20px 40px; min-width: 200px; }
+  }
